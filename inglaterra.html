@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Bandeira da Inglaterra</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #e9ecef;
+        }
+        canvas {
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bandeira" width="1000" height="700"></canvas>
+
+    <script>
+        const canvas = document.getElementById('bandeira');
+        const ctx = canvas.getContext('2d');
+
+        const w = canvas.width;
+        const h = canvas.height;
+
+        // 1. Fundo branco
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, w, h);
+
+        // 2. Cruz de São Jorge (vermelha)
+        // Largura da cruz ≈ 1/5 da altura da bandeira
+        const cruzLargura = h / 5;
+
+        ctx.fillStyle = '#C8102E'; // Vermelho oficial da Inglaterra
+
+        // Barra vertical (centro)
+        ctx.fillRect(
+            (w - cruzLargura) / 2,
+            0,
+            cruzLargura,
+            h
+        );
+
+        // Barra horizontal (centro)
+        ctx.fillRect(
+            0,
+            (h - cruzLargura) / 2,
+            w,
+            cruzLargura
+        );
+    </script>
+</body>
+</html>
